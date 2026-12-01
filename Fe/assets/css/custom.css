@@ -1,4 +1,4 @@
-/* custom.css - Penataan Tambahan Khusus Digimart (Minimalist Modern Tech Pastel #a6b4fc) */
+/* Style Tambahan Digimart */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
@@ -14,14 +14,14 @@ body.scroll-locked {
     overflow: hidden;
 }
 
-/* Progress bar di atas navbar */
+/* Progress bar */
 #page-progress-bar {
     position: fixed;
     top: 0;
     left: 0;
     height: 3px;
     width: 0%;
-    background-color: #4F46E5; /* Deep periwinkle agar kontras tinggi di layar putih */
+    background-color: #4F46E5; /* Warna Progress Bar */
     z-index: 9999;
     transition: width 0.25s ease-out, opacity 0.3s ease-in;
     pointer-events: none;
@@ -36,7 +36,7 @@ body.scroll-locked {
     box-shadow: 0 4px 14px rgba(166, 180, 252, 0.25);
 }
 
-/* Kartu 3D Spin ke Belakang pada Hero */
+/* 	Animasi Kartu Hero */
 .hero-card-scene {
     perspective: 1000px;
 }
@@ -59,7 +59,7 @@ body.scroll-locked {
     transform: rotateY(180deg);
 }
 
-/* Skeleton Loading Animasi Berdenyut */
+/* Animasi Skeleton Loading */
 .skeleton-pulse {
     animation: skeleton-pulse 1.6s ease-in-out infinite;
     background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
@@ -71,7 +71,7 @@ body.scroll-locked {
     100% { background-position: -200% 0; }
 }
 
-/* Penanganan prefers-reduced-motion */
+/* Pengaturan Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after {
         animation-duration: 0.01ms !important;

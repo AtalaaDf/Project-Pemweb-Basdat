@@ -12,10 +12,7 @@
         );
     });
 
-    /**
-     * Mengaktifkan spin 3D ke belakang (sumbu Y) secara manual di tempat tanpa animasi otomatis.
-     * User dapat menggeser horizontal untuk memutar bebas, atau klik untuk spin 180 derajat ke belakang/depan.
-     */
+    /* Mengatur interaksi putar 3D kartu hero */
     function inisialisasiKartuHeroPutar() {
         const cards = document.querySelectorAll('[data-hero-card]');
         cards.forEach((card) => {

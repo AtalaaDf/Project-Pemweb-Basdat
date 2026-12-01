@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Katalog Produk | Digimart</title>
 
-    <!-- Google Fonts: Plus Jakarta Sans -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS via CDN -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="assets/js/core/tailwind-config.js"></script>
 
@@ -26,7 +26,7 @@
 
 <div id="page-progress-bar"></div>
 
-<!-- Header Publik -->
+<!-- Header -->
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <a href="index.html" class="flex items-center">
@@ -76,10 +76,10 @@
         <p class="text-sm text-slate-500">Cari, filter per kategori, dan urutkan produk sesuai kebutuhan Anda.</p>
     </div>
 
-    <!-- Filter & Pencarian Bar (PW-7, PW-8, PW-9) -->
+    <!-- Filter & Pencarian -->
     <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-[#F8FAFC] space-y-4 shadow-sm">
         <div class="flex flex-col sm:flex-row gap-3">
-            <!-- Input Cari Real-time -->
+            <!-- Pencarian Produk -->
             <div class="relative flex-1">
                 <input type="text" id="input-cari" placeholder="Cari nama produk (misal: mouse, keyboard, hub)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition bg-white">
                 <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -87,7 +87,7 @@
                 </svg>
             </div>
 
-            <!-- Dropdown Pengurutan -->
+            <!-- Urutan Produk -->
             <div class="w-full sm:w-56 shrink-0">
                 <select id="select-urutkan" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition bg-white text-slate-700">
                     <option value="terbaru">Urutan: Terbaru</option>
@@ -98,31 +98,31 @@
             </div>
         </div>
 
-        <!-- Tombol Pil Filter Kategori (DOM Event) -->
+        <!-- Filter Kategori -->
         <div class="flex items-center gap-2 overflow-x-auto pb-1" id="list-pil-kategori">
             <button type="button" class="btn-pil-kat px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#A6B4FC] text-[#0F172A] transition" data-kategori="">
                 Semua Produk
             </button>
-            <!-- Pil dinamis dimuat via JS -->
+            <!-- Kategori dimuat melalui JS -->
         </div>
     </div>
 
-    <!-- Ringkasan Jumlah Hasil -->
+    <!-- Jumlah Hasil -->
     <div class="flex items-center justify-between text-xs text-slate-500 px-1">
         <div>Menampilkan <span id="text-jumlah-produk" class="font-bold text-slate-800">0</span> produk</div>
         <div id="text-filter-aktif" class="hidden">Filter aktif: <span class="font-semibold text-indigo-600" id="label-filter-aktif"></span></div>
     </div>
 
-    <!-- Grid Produk (Adaptive: 1 col mobile, 2 col tablet, 4 col desktop) -->
+    <!-- Grid Produk -->
     <div id="grid-produk" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Skeleton saat memuat -->
+        <!-- Loading Produk -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 skeleton-pulse h-72"></div>
         <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 skeleton-pulse h-72"></div>
         <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 skeleton-pulse h-72"></div>
         <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 skeleton-pulse h-72"></div>
     </div>
 
-    <!-- State Kosong jika tidak ada data -->
+    <!-- Produk Tidak Ditemukan -->
     <div id="state-kosong-produk" class="hidden py-16 text-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 space-y-3">
         <div class="w-12 h-12 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center mx-auto">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
@@ -139,7 +139,7 @@
     &copy; 2026 Digimart. Sistem Informasi Penjualan Online.
 </footer>
 
-<!-- Skrip Interaktif Katalog (PW-7, PW-8, PW-9) -->
+<!-- Script Katalog -->
 <script src="assets/js/pages/katalog.js"></script>
 
 </body>

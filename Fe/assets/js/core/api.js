@@ -23,7 +23,7 @@ const API = {
         }
     },
 
-    // 1. Dashboard & Ringkasan
+    // 1. Dashboard
     getDashboard: async () => {
         return await API.request('dashboard.php');
     },

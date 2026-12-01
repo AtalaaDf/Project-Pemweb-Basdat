@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Produk | Digimart</title>
 
-    <!-- Google Fonts: Plus Jakarta Sans -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS via CDN -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="assets/js/core/tailwind-config.js"></script>
 
@@ -26,7 +26,7 @@
 
 <div id="page-progress-bar"></div>
 
-<!-- Header Publik -->
+<!-- Header -->
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <a href="index.html" class="flex items-center gap-2.5 group">
@@ -60,7 +60,7 @@
 </header>
 
 <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-12">
-    <!-- Breadcrumb -->
+    <!-- Breadcrumb (tetap) -->
     <nav class="flex items-center gap-2 text-xs text-slate-500">
         <a href="index.html" class="hover:text-indigo-600 transition">Beranda</a>
         <span>/</span>
@@ -69,16 +69,16 @@
         <span id="breadcrumb-produk" class="text-slate-900 font-semibold truncate max-w-xs">Memuat Produk...</span>
     </nav>
 
-    <!-- State Galat jika ID tidak ada/ditemukan -->
+    <!-- Pesan Error -->
     <div id="state-galat-detail" class="hidden p-8 rounded-2xl border border-rose-200 bg-rose-50 text-center space-y-3">
         <h3 class="font-bold text-rose-800 text-lg">Produk Tidak Ditemukan</h3>
         <p class="text-xs text-rose-600">ID produk tidak valid atau produk telah dihapus dari sistem database.</p>
         <a href="katalog.html" class="inline-block mt-2 px-5 py-2 rounded-lg bg-rose-600 text-white font-semibold text-xs hover:bg-rose-700 transition">Kembali ke Katalog</a>
     </div>
 
-    <!-- Tampilan 2 Kolom Detail Produk (PW-3) -->
+    <!-- Detail Produk -->
     <div id="konten-detail" class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
-        <!-- Kolom Kiri: Visual Produk -->
+        <!-- Gambar Produk -->
         <div class="md:col-span-5 bg-[#F8FAFC] rounded-3xl border border-slate-200 p-8 flex flex-col items-center justify-center min-h-[380px] shadow-sm relative overflow-hidden">
             <span id="label-kategori-badge" class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 shadow-sm">
                 Kategori
@@ -91,7 +91,7 @@
             <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Digimart Original Tech</span>
         </div>
 
-        <!-- Kolom Kanan: Rincian Produk & Aksi Beli -->
+        <!-- Informasi Produk -->
         <div class="md:col-span-7 space-y-6">
             <div class="space-y-2 border-b border-slate-100 pb-5">
                 <div class="flex items-center gap-2">
@@ -108,7 +108,7 @@
                 </div>
             </div>
 
-            <!-- Deskripsi -->
+            <!-- Deskripsi (tetap) -->
             <div class="space-y-2">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Deskripsi &amp; Spesifikasi</h3>
                 <p id="text-deskripsi-produk" class="text-sm text-slate-600 leading-relaxed">
@@ -116,13 +116,13 @@
                 </p>
             </div>
 
-            <!-- Rincian Stok -->
+            <!-- Stok Produk -->
             <div class="p-4 rounded-xl border border-slate-200 bg-[#F8FAFC] flex items-center justify-between text-xs">
                 <span class="text-slate-500">Ketersediaan Stok Gudang</span>
                 <span class="font-bold text-slate-900"><span id="text-stok-unit">0</span> Unit</span>
             </div>
 
-            <!-- Pengatur Jumlah & Aksi Transaksi -->
+            <!-- Jumlah dan Transaksi -->
             <div class="space-y-4 pt-2">
                 <div class="flex items-center gap-4">
                     <span class="text-xs font-semibold text-slate-700">Jumlah Beli:</span>
@@ -145,14 +145,14 @@
         </div>
     </div>
 
-    <!-- Seksi Produk Terkait (PW-3) -->
+    <!-- Produk Terkait -->
     <section class="border-t border-slate-200 pt-10 space-y-6">
         <div>
             <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Rekomendasi Lainnya</span>
             <h2 class="text-xl font-bold text-slate-900 mt-0.5">Produk Terkait</h2>
         </div>
         <div id="grid-produk-terkait" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Dimuat via JS -->
+            <!-- Produk dimuat melalui JS -->
         </div>
     </section>
 </main>
@@ -161,7 +161,7 @@
     &copy; 2026 Digimart. Sistem Informasi Penjualan Online.
 </footer>
 
-<!-- Skrip Mengambil Detail Produk (PW-7, PW-8, PW-9) -->
+<!-- Script Detail Produk -->
 <script src="assets/js/pages/detail-produk.js"></script>
 
 </body>

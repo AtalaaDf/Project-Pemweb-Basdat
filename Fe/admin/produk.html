@@ -23,7 +23,7 @@
 
 <div id="page-progress-bar"></div>
 
-<!-- Topbar Admin -->
+<!-- Header Admin -->
 <header class="sticky top-0 z-40 bg-white border-b border-slate-200 h-16 flex items-center px-4 sm:px-6 justify-between">
     <div class="flex items-center gap-3">
         <a href="dashboard.html" class="flex items-center">
@@ -38,7 +38,7 @@
 </header>
 
 <div class="flex-1 flex max-w-7xl w-full mx-auto">
-    <!-- Sidebar Admin -->
+    <!-- Tetap Sidebar Admin -->
     <aside class="w-64 border-r border-slate-200 bg-slate-50/50 p-4 shrink-0 hidden md:block">
         <nav class="space-y-1">
             <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
@@ -73,7 +73,7 @@
         </nav>
     </aside>
 
-    <!-- Main Content CRUD Produk (BD-2, BD-3, BI-3) -->
+    <!-- Konten Produk -->
     <main class="flex-1 p-6 md:p-8 bg-white overflow-x-hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-5">
             <div>
@@ -85,7 +85,7 @@
             </button>
         </div>
 
-        <!-- Filter & Search Bar -->
+        <!-- Filter dan Pencarian -->
         <div class="flex items-center justify-between gap-4">
             <input type="text" id="cari-produk-table" placeholder="Cari produk atau kategori..." class="w-full max-w-sm px-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition bg-slate-50/50">
             <span class="text-xs text-slate-400">Total: <span id="total-produk-count" class="font-bold text-slate-700">0</span> produk</span>
@@ -114,7 +114,7 @@
     </main>
 </div>
 
-<!-- Modal Form Tambah / Edit Produk (BD-3) -->
+<!-- Modal Form Tambah Produk -->
 <div id="modal-produk-form" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200">
     <div class="bg-white rounded-3xl border border-slate-100 shadow-2xl max-w-lg w-full p-6 sm:p-8 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -156,7 +156,7 @@
     </div>
 </div>
 
-<!-- Skrip CRUD Produk (BI-3, BD-2, BD-3) -->
+<!-- Skrip Produk -->
 <script src="../assets/js/admin/produk.js"></script>
 
 </body>
