@@ -36,6 +36,29 @@ body.scroll-locked {
     box-shadow: 0 4px 14px rgba(166, 180, 252, 0.25);
 }
 
+/* Kartu 3D Spin ke Belakang pada Hero */
+.hero-card-scene {
+    perspective: 1000px;
+}
+
+.hero-card-inner {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.hero-card-inner.is-animating {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-card-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.hero-card-back {
+    transform: rotateY(180deg);
+}
+
 /* Skeleton Loading Animasi Berdenyut */
 .skeleton-pulse {
     animation: skeleton-pulse 1.6s ease-in-out infinite;

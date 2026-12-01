@@ -33,11 +33,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <!-- Brand / Logo -->
         <a href="index.html" class="flex items-center gap-2.5 group">
-            <span class="w-9 h-9 rounded-xl bg-[#A6B4FC] text-[#0F172A] flex items-center justify-center font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">D</span>
-            <div class="flex flex-col">
-                <span class="font-bold text-lg tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors">Digimart</span>
-                <span class="text-[10px] text-slate-500 leading-none hidden sm:block">Digital & Tech Store</span>
-            </div>
+            <img src="assets/img/logo/Digimart.png" alt="Logo Digimart">
         </a>
 
         <!-- Desktop Navigation -->
@@ -95,17 +91,17 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white border border-indigo-200 text-indigo-700 shadow-sm">
-                        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
-                        <span>Toko Perlengkapan Digital Minimalis</span>
+                    <div class="flex flex-col items-center lg:items-start space-y-2 pt-1">
+                        <h1 class="inline-block px-5 py-3 bg-[#4F46E5] text-white font-extrabold text-2xl sm:text-4xl tracking-tight leading-tight border-2 border-white shadow-[5px_5px_0px_#0F172A] -rotate-1">
+                            Belanja Kebutuhan Digital
+                        </h1>
+                        <p class="inline-block px-5 py-3 bg-[#A6B4FC] text-[#0F172A] font-extrabold text-2xl sm:text-4xl tracking-tight leading-tight border-2 border-white shadow-[5px_5px_0px_#0F172A] rotate-1">
+                            Jadi Lebih Mudah &amp; Estetik
+                        </p>
                     </div>
-                    
-                    <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                        Belanja Kebutuhan Digital Jadi Lebih <span class="text-indigo-600 underline decoration-[#A6B4FC] decoration-wavy">Mudah & Estetik</span>
-                    </h1>
-                    
+
                     <p class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        Digimart menyediakan pilihan produk elektronik, perlengkapan komputer, dan aksesoris berdesain modern dengan jaminan kualitas terbaik dan harga terjangkau.
+                        Masih kesulitan belanja barang barang elektronik? Digimart datang dengan solusi belanja mudah, murah dan Berkualitas 
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
@@ -118,27 +114,64 @@
                     </div>
                 </div>
 
-                <!-- Ilustrasi Grafis Minimalis Hero -->
+                <!-- Kolom Kanan Hero: 3 Kotak Foto Statis yang Tetap di Tempat & Spin 3D ke Belakang Saat Diputar Manual -->
                 <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-full max-w-md p-8 rounded-3xl bg-white border border-slate-200 shadow-xl space-y-4">
-                        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 h-3 rounded-full bg-rose-400"></span>
-                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                    <div class="relative w-full max-w-md h-[400px] sm:h-[490px] mx-auto select-none">
+                        <!-- Kotak 1: Kanan Atas -->
+                        <div data-hero-card style="transform: rotate(12deg);" title="Klik atau geser horizontal untuk memutar kartu ke belakang" class="hero-card-scene absolute top-2 right-4 sm:top-0 sm:right-8 w-32 h-44 sm:w-40 sm:h-56 cursor-grab touch-none select-none">
+                            <div data-hero-card-inner class="hero-card-inner relative w-full h-full">
+                                <div class="hero-card-face absolute inset-0 rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden flex items-center justify-center">
+                                    <img data-hero-img src="assets/img/hero/hero-1.jpg" alt="Foto Digimart 1" draggable="false" class="hidden w-full h-full object-cover pointer-events-none select-none">
+                                    <div data-hero-placeholder class="p-4 text-center space-y-1.5 pointer-events-none select-none">
+                                        <svg class="w-8 h-8 text-slate-300 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                        <p class="text-[11px] font-semibold text-slate-400">Foto 1</p>
+                                    </div>
+                                </div>
+                                <div class="hero-card-face hero-card-back absolute inset-0 rounded-2xl bg-gradient-to-br from-[#EEF2FF] via-white to-[#A6B4FC]/40 border border-slate-200 shadow-sm flex flex-col items-center justify-center p-4 text-center gap-2 pointer-events-none select-none">
+                                    <div class="w-10 h-10 rounded-xl bg-[#A6B4FC] text-[#0F172A] flex items-center justify-center font-extrabold text-lg shadow-sm">D</div>
+                                    <p class="text-xs font-bold text-slate-800">Digimart</p>
+                                </div>
                             </div>
-                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Digimart Tech</span>
                         </div>
-                        <div class="h-44 rounded-2xl bg-gradient-to-tr from-[#EEF2FF] to-[#A6B4FC]/30 flex flex-col items-center justify-center text-center p-4">
-                            <svg class="w-14 h-14 text-indigo-500 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                            </svg>
-                            <span class="text-sm font-bold text-slate-800">Perangkat & Aksesoris Teruji</span>
-                            <span class="text-xs text-slate-500 mt-0.5">Stok riil terhubung ke sistem basis data</span>
+
+                        <!-- Kotak 2: Kiri Tengah -->
+                        <div data-hero-card style="transform: rotate(-18deg);" title="Klik atau geser horizontal untuk memutar kartu ke belakang" class="hero-card-scene absolute top-24 left-3 sm:top-28 sm:left-2 w-32 h-44 sm:w-40 sm:h-56 cursor-grab touch-none select-none">
+                            <div data-hero-card-inner class="hero-card-inner relative w-full h-full">
+                                <div class="hero-card-face absolute inset-0 rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden flex items-center justify-center">
+                                    <img data-hero-img src="assets/img/hero/hero-2.jpg" alt="Foto Digimart 2" draggable="false" class="hidden w-full h-full object-cover pointer-events-none select-none">
+                                    <div data-hero-placeholder class="p-4 text-center space-y-1.5 pointer-events-none select-none">
+                                        <svg class="w-8 h-8 text-slate-300 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                        <p class="text-[11px] font-semibold text-slate-400">Foto 2</p>
+                                    </div>
+                                </div>
+                                <div class="hero-card-face hero-card-back absolute inset-0 rounded-2xl bg-gradient-to-br from-[#EEF2FF] via-white to-[#A6B4FC]/40 border border-slate-200 shadow-sm flex flex-col items-center justify-center p-4 text-center gap-2 pointer-events-none select-none">
+                                    <div class="w-10 h-10 rounded-xl bg-[#A6B4FC] text-[#0F172A] flex items-center justify-center font-extrabold text-lg shadow-sm">D</div>
+                                    <p class="text-xs font-bold text-slate-800">Digimart</p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="flex justify-between items-center text-xs text-slate-500 pt-1">
-                            <span>Pilihan Terlengkap</span>
-                            <span class="font-bold text-emerald-600">&bull; Siap Kirim</span>
+
+                        <!-- Kotak 3: Kanan Bawah -->
+                        <div data-hero-card style="transform: rotate(7deg);" title="Klik atau geser horizontal untuk memutar kartu ke belakang" class="hero-card-scene absolute bottom-2 right-3 sm:bottom-0 sm:right-4 w-32 h-44 sm:w-40 sm:h-56 cursor-grab touch-none select-none">
+                            <div data-hero-card-inner class="hero-card-inner relative w-full h-full">
+                                <div class="hero-card-face absolute inset-0 rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden flex items-center justify-center">
+                                    <img data-hero-img src="assets/img/hero/hero-3.jpg" alt="Foto Digimart 3" draggable="false" class="hidden w-full h-full object-cover pointer-events-none select-none">
+                                    <div data-hero-placeholder class="p-4 text-center space-y-1.5 pointer-events-none select-none">
+                                        <svg class="w-8 h-8 text-slate-300 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                        <p class="text-[11px] font-semibold text-slate-400">Foto 3</p>
+                                    </div>
+                                </div>
+                                <div class="hero-card-face hero-card-back absolute inset-0 rounded-2xl bg-gradient-to-br from-[#EEF2FF] via-white to-[#A6B4FC]/40 border border-slate-200 shadow-sm flex flex-col items-center justify-center p-4 text-center gap-2 pointer-events-none select-none">
+                                    <div class="w-10 h-10 rounded-xl bg-[#A6B4FC] text-[#0F172A] flex items-center justify-center font-extrabold text-lg shadow-sm">D</div>
+                                    <p class="text-xs font-bold text-slate-800">Digimart</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -262,11 +295,10 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div class="md:col-span-2 space-y-3">
                 <div class="flex items-center gap-2">
-                    <span class="w-7 h-7 rounded-lg bg-[#A6B4FC] text-[#0F172A] flex items-center justify-center font-bold text-sm">D</span>
-                    <span class="font-bold text-base text-slate-900">Digimart</span>
+                    <img src="assets/img/logo/Digimart.png" alt="Logo Digimart">
                 </div>
                 <p class="text-sm text-slate-500 max-w-sm leading-relaxed">
-                    Solusi belanja perangkat digital dan aksesoris teknologi modern, praktis, dan terpercaya.
+                    belanja perangkat digital dan aksesoris teknologi modern, praktis, dan terpercaya.
                 </p>
             </div>
             <div>
@@ -287,8 +319,8 @@
             </div>
         </div>
         <div class="pt-8 mt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-            <p>&copy; 2026 Digimart. Hak Cipta Dilindungi. Sistem Informasi Penjualan Online.</p>
-            <p>Frontend Murni HTML5 &bull; Tailwind CSS &bull; Vanilla JS</p>
+            <p>&copy; 2026 Digimart. Hak Cipta Dilindungi.</p>
+            <p>M.Atala Daffa Alfaris &bull; Nayla Sahara &bull; Sabil Alaudin</p>
         </div>
     </div>
 </footer>
