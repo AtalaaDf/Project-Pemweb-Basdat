@@ -1,7 +1,3 @@
-/**
- * validate.js - Utilitas Validasi Formulir Interaktif di Sisi Klien
- */
-
 const VALIDATORS = {
     wajib: (nilai) => {
         const valid = String(nilai || '').trim().length > 0;
@@ -32,13 +28,9 @@ const VALIDATORS = {
     }
 };
 
-/**
- * Memvalidasi sebuah input HTML berdasarkan array aturan
- * Menampilkan pesan error di bawah input jika tidak valid
- */
 function validasiInput(inputEl, aturanList = []) {
     if (!inputEl) return true;
-    
+
     const nilai = inputEl.value;
     let hasil = { valid: true, pesan: '' };
 
@@ -52,14 +44,13 @@ function validasiInput(inputEl, aturanList = []) {
         }
     }
 
-    // Tampilkan / hilangkan pesan error di DOM
     const idError = inputEl.id ? `error-${inputEl.id}` : null;
     let errorEl = idError ? document.getElementById(idError) : null;
 
     if (!hasil.valid) {
         inputEl.classList.add('border-danger', 'focus:ring-danger');
         inputEl.classList.remove('border-border', 'focus:ring-accent');
-        
+
         if (!errorEl && idError) {
             errorEl = document.createElement('p');
             errorEl.id = idError;
@@ -83,4 +74,3 @@ function validasiInput(inputEl, aturanList = []) {
 
 window.VALIDATORS = VALIDATORS;
 window.validasiInput = validasiInput;
-

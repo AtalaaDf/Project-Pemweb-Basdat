@@ -12,40 +12,15 @@
 
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bg: '#FFFFFF',
-                        surface: '#F8FAFC',
-                        border: '#E2E8F0',
-                        text: '#0F172A',
-                        muted: '#64748B',
-                        accent: '#A6B4FC',
-                        'accent-text': '#0F172A',
-                        'accent-hover': '#818CF8',
-                        'accent-soft': '#EEF2FF',
-                        'accent-deep': '#4F46E5',
-                        success: '#10B981',
-                        warning: '#F59E0B',
-                        danger: '#EF4444'
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="assets/js/core/tailwind-config.js"></script>
 
     <link href="assets/css/custom.css" rel="stylesheet">
-    <script src="assets/js/config.js"></script>
-    <script src="assets/js/format.js"></script>
-    <script src="assets/js/validate.js"></script>
-    <script src="assets/js/cart.js"></script>
-    <script src="assets/js/api.js"></script>
-    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/core/config.js"></script>
+    <script src="assets/js/core/format.js"></script>
+    <script src="assets/js/core/validate.js"></script>
+    <script src="assets/js/core/cart.js"></script>
+    <script src="assets/js/core/api.js"></script>
+    <script src="assets/js/core/ui.js"></script>
 </head>
 <body class="min-h-full flex flex-col font-sans text-slate-900 bg-white antialiased">
 
@@ -160,48 +135,7 @@
     &copy; 2026 Digimart. Antarmuka Murni Frontend (Fe/).
 </footer>
 
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const inputNama = document.getElementById('uji-nama');
-    const inputEmail = document.getElementById('uji-email');
-    const btnValidasi = document.getElementById('btn-uji-validasi');
-
-    inputNama.addEventListener('input', () => validasiInput(inputNama, ['wajib']));
-    inputEmail.addEventListener('input', () => validasiInput(inputEmail, ['email']));
-
-    btnValidasi.addEventListener('click', () => {
-        const v1 = validasiInput(inputNama, ['wajib']);
-        const v2 = validasiInput(inputEmail, ['email']);
-        if (v1 && v2) {
-            tampilkanToast('Validasi formulir berhasil! Seluruh input valid.', 'sukses');
-        } else {
-            tampilkanToast('Harap periksa kembali input yang belum valid.', 'galat');
-        }
-    });
-
-    document.getElementById('btn-uji-dialog-primer').addEventListener('click', () => {
-        bukaDialogKonfirmasi({
-            judul: 'Konfirmasi Pesanan',
-            pesan: 'Apakah Anda ingin melanjutkan proses pemesanan ini?',
-            tipe: 'primer',
-            onKonfirmasi: () => tampilkanToast('Pesanan berhasil dikonfirmasi!', 'sukses')
-        });
-    });
-
-    document.getElementById('btn-uji-dialog-hapus').addEventListener('click', () => {
-        bukaDialogKonfirmasi({
-            judul: 'Hapus Data Master?',
-            pesan: 'Apakah Anda yakin ingin menghapus data ini?',
-            tipe: 'bahaya',
-            onKonfirmasi: () => tampilkanToast('Data berhasil dihapus.', 'info')
-        });
-    });
-
-    document.getElementById('btn-uji-toast-sukses').addEventListener('click', () => {
-        tampilkanToast('Operasi data berhasil dilakukan.', 'sukses');
-    });
-});
-</script>
+<script src="assets/js/pages/test-komponen.js"></script>
 
 </body>
 </html>

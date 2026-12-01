@@ -12,40 +12,15 @@
 
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bg: '#FFFFFF',
-                        surface: '#F8FAFC',
-                        border: '#E2E8F0',
-                        text: '#0F172A',
-                        muted: '#64748B',
-                        accent: '#A6B4FC',
-                        'accent-text': '#0F172A',
-                        'accent-hover': '#818CF8',
-                        'accent-soft': '#EEF2FF',
-                        'accent-deep': '#4F46E5',
-                        success: '#10B981',
-                        warning: '#F59E0B',
-                        danger: '#EF4444'
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="assets/js/core/tailwind-config.js"></script>
 
     <link href="assets/css/custom.css" rel="stylesheet">
-    <script src="assets/js/config.js"></script>
-    <script src="assets/js/format.js"></script>
-    <script src="assets/js/validate.js"></script>
-    <script src="assets/js/cart.js"></script>
-    <script src="assets/js/api.js"></script>
-    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/core/config.js"></script>
+    <script src="assets/js/core/format.js"></script>
+    <script src="assets/js/core/validate.js"></script>
+    <script src="assets/js/core/cart.js"></script>
+    <script src="assets/js/core/api.js"></script>
+    <script src="assets/js/core/ui.js"></script>
 </head>
 <body class="min-h-full flex flex-col font-sans text-slate-900 bg-white antialiased">
 
@@ -319,77 +294,7 @@
 </footer>
 
 <!-- Skrip Pengambilan Data dari Be/api/ (PW-7, PW-8, PW-9) -->
-<script>
-document.addEventListener('DOMContentLoaded', async () => {
-    // 1. Muat Kategori
-    try {
-        const resKat = await API.getKategori();
-        const kontainerKat = document.getElementById('kontainer-kategori');
-        if (resKat && resKat.data && resKat.data.length > 0) {
-            kontainerKat.innerHTML = resKat.data.map(k => `
-                <a href="katalog.html?kategori=${encodeURIComponent(k.nama_kategori)}" class="p-4 rounded-xl border border-slate-200 bg-[#F8FAFC] hover:border-indigo-300 hover-lift transition group">
-                    <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-[#A6B4FC] text-[#0F172A] mb-2">Kategori</span>
-                    <h4 class="font-bold text-sm text-slate-800 group-hover:text-indigo-600 transition">${escapeHtml(k.nama_kategori)}</h4>
-                    <p class="text-xs text-slate-400 mt-1 line-clamp-1">${escapeHtml(k.deskripsi || 'Perlengkapan berkualitas')}</p>
-                </a>
-            `).join('');
-        }
-    } catch (e) {
-        console.error('Error load kategori:', e);
-    }
-
-    // 2. Muat Produk Pilihan
-    try {
-        const resProd = await API.getProduk();
-        const kontainerProd = document.getElementById('kontainer-produk');
-        if (resProd && resProd.data && resProd.data.length > 0) {
-            const produkPilihan = resProd.data.slice(0, 4); // Ambil 4 produk teratas
-            kontainerProd.innerHTML = produkPilihan.map(p => `
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between hover-lift transition">
-                    <div>
-                        <div class="h-44 bg-gradient-to-b from-[#EEF2FF] to-[#F8FAFC] flex flex-col items-center justify-center p-4 relative border-b border-slate-100">
-                            <span class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/90 border border-slate-200 text-slate-700">
-                                ${escapeHtml(p.nama_kategori || 'Elektronik')}
-                            </span>
-                            <svg class="w-12 h-12 text-indigo-400 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                            </svg>
-                            <span class="text-[11px] font-bold text-slate-400">Digimart Original</span>
-                        </div>
-                        <div class="p-5 space-y-2">
-                            <h3 class="font-bold text-slate-900 text-sm line-clamp-2 hover:text-indigo-600 transition">
-                                <a href="detail-produk.html?id=${p.id_produk}">
-                                    ${escapeHtml(p.nama_produk)}
-                                </a>
-                            </h3>
-                            <div class="text-lg font-extrabold text-indigo-600">
-                                ${formatRupiah(p.harga)}
-                            </div>
-                            <div class="text-xs text-slate-500">
-                                Stok: <span class="font-semibold text-slate-700">${p.stok} unit</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-5 pt-0 flex gap-2">
-                        <a href="detail-produk.html?id=${p.id_produk}" class="flex-1 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold text-xs text-center hover:bg-slate-200 transition">
-                            Detail
-                        </a>
-                        <button type="button" 
-                            onclick="Cart.tambahProduk({ id_produk: ${p.id_produk}, nama_produk: '${escapeHtml(p.nama_produk)}', harga: ${p.harga}, nama_kategori: '${escapeHtml(p.nama_kategori || 'Elektronik')}' })"
-                            class="px-3 py-2 rounded-lg bg-[#A6B4FC] text-[#0F172A] font-bold text-xs hover:bg-[#818CF8] hover-lift transition" title="Tambah ke Keranjang">
-                            + Keranjang
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        } else {
-            kontainerProd.innerHTML = '<div class="col-span-4 py-8 text-center text-slate-400 text-xs">Belum ada produk pilihan.</div>';
-        }
-    } catch (e) {
-        console.error('Error load produk:', e);
-    }
-});
-</script>
+<script src="assets/js/pages/beranda.js"></script>
 
 </body>
 </html>

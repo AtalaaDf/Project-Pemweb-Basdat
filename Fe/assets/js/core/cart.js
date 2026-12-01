@@ -1,8 +1,3 @@
-/**
- * cart.js - Simulasi Keranjang Belanja Sisi Klien (LocalStorage) Digimart
- * Memenuhi requirement Pemweb simulasi belanja & pemesanan tanpa mengubah ERD
- */
-
 const Cart = {
     ambilItem: () => {
         try {
@@ -26,7 +21,7 @@ const Cart = {
     tambahProduk: (produk, jumlah = 1) => {
         const items = Cart.ambilItem();
         const index = items.findIndex(i => Number(i.id_produk) === Number(produk.id_produk));
-        
+
         if (index > -1) {
             items[index].jumlah += jumlah;
         } else {
@@ -87,4 +82,3 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.Cart = Cart;
-

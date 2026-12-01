@@ -12,40 +12,15 @@
 
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bg: '#FFFFFF',
-                        surface: '#F8FAFC',
-                        border: '#E2E8F0',
-                        text: '#0F172A',
-                        muted: '#64748B',
-                        accent: '#A6B4FC',
-                        'accent-text': '#0F172A',
-                        'accent-hover': '#818CF8',
-                        'accent-soft': '#EEF2FF',
-                        'accent-deep': '#4F46E5',
-                        success: '#10B981',
-                        warning: '#F59E0B',
-                        danger: '#EF4444'
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="assets/js/core/tailwind-config.js"></script>
 
     <link href="assets/css/custom.css" rel="stylesheet">
-    <script src="assets/js/config.js"></script>
-    <script src="assets/js/format.js"></script>
-    <script src="assets/js/validate.js"></script>
-    <script src="assets/js/cart.js"></script>
-    <script src="assets/js/api.js"></script>
-    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/core/config.js"></script>
+    <script src="assets/js/core/format.js"></script>
+    <script src="assets/js/core/validate.js"></script>
+    <script src="assets/js/core/cart.js"></script>
+    <script src="assets/js/core/api.js"></script>
+    <script src="assets/js/core/ui.js"></script>
 </head>
 <body class="min-h-full flex flex-col font-sans text-slate-900 bg-white antialiased">
 
@@ -187,125 +162,7 @@
 </footer>
 
 <!-- Skrip Mengambil Detail Produk (PW-7, PW-8, PW-9) -->
-<script>
-let detailProduk = null;
-
-document.addEventListener('DOMContentLoaded', async () => {
-    const params = new URLSearchParams(window.location.search);
-    const id = params.get('id');
-
-    if (!id) {
-        tampilkanStateGalat();
-        return;
-    }
-
-    try {
-        const res = await API.getProdukDetail(id);
-        if (res && res.sukses && res.data) {
-            detailProduk = res.data;
-            renderDetailProduk(detailProduk);
-            muatProdukTerkait(detailProduk.nama_kategori, detailProduk.id_produk);
-        } else {
-            tampilkanStateGalat();
-        }
-    } catch (e) {
-        console.error('Error load detail:', e);
-        tampilkanStateGalat();
-    }
-
-    // Handler Quantity
-    const inputQty = document.getElementById('input-qty');
-    document.getElementById('btn-kurang-qty').addEventListener('click', () => {
-        let val = parseInt(inputQty.value) || 1;
-        if (val > 1) inputQty.value = val - 1;
-    });
-
-    document.getElementById('btn-tambah-qty').addEventListener('click', () => {
-        let val = parseInt(inputQty.value) || 1;
-        const maxStok = detailProduk ? Number(detailProduk.stok) : 99;
-        if (val < maxStok) inputQty.value = val + 1;
-    });
-
-    // Handler Beli Sekarang (Direct Order Form)
-    document.getElementById('btn-beli-sekarang').addEventListener('click', () => {
-        if (!detailProduk) return;
-        const qty = parseInt(inputQty.value) || 1;
-        window.location.href = `pesan.html?produk_id=${detailProduk.id_produk}&jumlah=${qty}`;
-    });
-
-    // Handler Tambah ke Keranjang
-    document.getElementById('btn-tambah-keranjang').addEventListener('click', () => {
-        if (!detailProduk) return;
-        const qty = parseInt(inputQty.value) || 1;
-        Cart.tambahProduk({
-            id_produk: detailProduk.id_produk,
-            nama_produk: detailProduk.nama_produk,
-            harga: detailProduk.harga,
-            nama_kategori: detailProduk.nama_kategori || 'Elektronik'
-        }, qty);
-    });
-});
-
-function renderDetailProduk(p) {
-    document.title = `${p.nama_produk} | Digimart`;
-    document.getElementById('breadcrumb-produk').textContent = p.nama_produk;
-    document.getElementById('text-id-produk').textContent = p.id_produk;
-    document.getElementById('text-nama-produk').textContent = p.nama_produk;
-    document.getElementById('text-harga-produk').textContent = formatRupiah(p.harga);
-    document.getElementById('text-stok-unit').textContent = p.stok;
-    document.getElementById('label-kategori-badge').textContent = p.nama_kategori || 'Elektronik';
-
-    if (p.deskripsi) {
-        document.getElementById('text-deskripsi-produk').textContent = p.deskripsi;
-    }
-
-    const badgeStok = document.getElementById('badge-stok-status');
-    if (Number(p.stok) <= 0) {
-        badgeStok.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200';
-        badgeStok.textContent = 'Stok Habis';
-        document.getElementById('btn-beli-sekarang').disabled = true;
-        document.getElementById('btn-beli-sekarang').classList.add('opacity-50', 'cursor-not-allowed');
-    }
-}
-
-function tampilkanStateGalat() {
-    document.getElementById('konten-detail').classList.add('hidden');
-    document.getElementById('state-galat-detail').classList.remove('hidden');
-}
-
-async function muatProdukTerkait(kategori, idSekarang) {
-    try {
-        const res = await API.getProduk();
-        if (res && res.data) {
-            const terkait = res.data
-                .filter(p => Number(p.id_produk) !== Number(idSekarang))
-                .slice(0, 4);
-
-            const grid = document.getElementById('grid-produk-terkait');
-            if (terkait.length > 0) {
-                grid.innerHTML = terkait.map(p => `
-                    <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 hover-lift transition">
-                        <div class="h-32 bg-[#F8FAFC] rounded-xl flex items-center justify-center text-indigo-400">
-                            <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                            </svg>
-                        </div>
-                        <h4 class="font-bold text-sm text-slate-800 line-clamp-1 hover:text-indigo-600 transition">
-                            <a href="detail-produk.html?id=${p.id_produk}">${escapeHtml(p.nama_produk)}</a>
-                        </h4>
-                        <div class="font-extrabold text-sm text-indigo-600">${formatRupiah(p.harga)}</div>
-                        <a href="detail-produk.html?id=${p.id_produk}" class="block w-full py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold text-xs text-center hover:bg-slate-200 transition">
-                            Lihat Detail
-                        </a>
-                    </div>
-                `).join('');
-            }
-        }
-    } catch (e) {
-        console.error('Error load terkait:', e);
-    }
-}
-</script>
+<script src="assets/js/pages/detail-produk.js"></script>
 
 </body>
 </html>

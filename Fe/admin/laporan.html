@@ -10,38 +10,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bg: '#FFFFFF',
-                        surface: '#F8FAFC',
-                        border: '#E2E8F0',
-                        text: '#0F172A',
-                        muted: '#64748B',
-                        accent: '#A6B4FC',
-                        'accent-text': '#0F172A',
-                        'accent-hover': '#818CF8',
-                        'accent-soft': '#EEF2FF',
-                        'accent-deep': '#4F46E5',
-                        success: '#10B981',
-                        warning: '#F59E0B',
-                        danger: '#EF4444'
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="../assets/js/core/tailwind-config.js"></script>
 
     <link href="../assets/css/custom.css" rel="stylesheet">
-    <script src="../assets/js/config.js"></script>
-    <script src="../assets/js/format.js"></script>
-    <script src="../assets/js/api.js"></script>
-    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/core/config.js"></script>
+    <script src="../assets/js/core/format.js"></script>
+    <script src="../assets/js/core/api.js"></script>
+    <script src="../assets/js/core/ui.js"></script>
 
     <style>
         @media print {
@@ -124,7 +99,7 @@
                 <p class="text-slate-500 text-sm mt-0.5">Analisis ringkasan pendapatan, performa transaksi, dan pencetakan laporan resmi.</p>
             </div>
             <div id="btn-cetak-wrapper">
-                <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#A6B4FC] text-[#0F172A] font-semibold text-sm hover:bg-[#818CF8] hover-lift transition">
+                <button type="button" id="btn-cetak-laporan" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#A6B4FC] text-[#0F172A] font-semibold text-sm hover:bg-[#818CF8] hover-lift transition">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
                     <span>Cetak Laporan</span>
                 </button>
@@ -203,56 +178,7 @@
     </main>
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', async () => {
-    document.getElementById('waktu-cetak').textContent = new Date().toLocaleString('id-ID');
-    await muatLaporan();
-
-    document.getElementById('btn-terapkan-filter').addEventListener('click', () => {
-        const dari = document.getElementById('laporan-dari').value;
-        const sampai = document.getElementById('laporan-sampai').value;
-        muatLaporan({ dari, sampai });
-    });
-
-    document.getElementById('btn-reset-laporan').addEventListener('click', () => {
-        document.getElementById('laporan-dari').value = '';
-        document.getElementById('laporan-sampai').value = '';
-        muatLaporan();
-    });
-});
-
-async function muatLaporan(params = {}) {
-    try {
-        const res = await API.getLaporan(params);
-        if (res && res.sukses) {
-            const r = res.ringkasan || {};
-            document.getElementById('metric-pendapatan').textContent = formatRupiah(r.total_pendapatan || 0);
-            document.getElementById('metric-transaksi').textContent = r.total_transaksi || 0;
-            document.getElementById('metric-selesai').textContent = r.transaksi_selesai || 0;
-            document.getElementById('metric-rata-rata').textContent = formatRupiah(r.rata_rata || 0);
-
-            const tbody = document.getElementById('tbody-laporan');
-            if (res.transaksi && res.transaksi.length > 0) {
-                tbody.innerHTML = res.transaksi.map(t => `
-                    <tr class="hover:bg-slate-50/60 transition-colors">
-                        <td class="py-3.5 px-4 font-semibold text-slate-900">#${t.id_pesanan}</td>
-                        <td class="py-3.5 px-4 font-bold text-slate-800">${escapeHtml(t.nama_pelanggan)}</td>
-                        <td class="py-3.5 px-4 text-slate-700">${escapeHtml(t.nama_produk)}</td>
-                        <td class="py-3.5 px-4 text-slate-500 text-xs">${formatTanggal(t.tanggal_pesanan)}</td>
-                        <td class="py-3.5 px-4 text-slate-600 text-xs">${escapeHtml(t.metode_bayar || '-')}</td>
-                        <td class="py-3.5 px-4 text-center">${formatStatusBadge(t.status_pesanan)}</td>
-                        <td class="py-3.5 px-4 text-right font-extrabold text-indigo-600">${formatRupiah(t.total_harga)}</td>
-                    </tr>
-                `).join('');
-            } else {
-                tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-400 text-xs">Tidak ada data transaksi pada periode ini.</td></tr>';
-            }
-        }
-    } catch (e) {
-        console.error('Error load laporan:', e);
-    }
-}
-</script>
+<script src="../assets/js/admin/laporan.js"></script>
 
 </body>
 </html>

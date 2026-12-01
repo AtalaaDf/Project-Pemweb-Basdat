@@ -1,8 +1,3 @@
-/**
- * ui.js - Komponen Bersama & Interaksi UI Digimart
- * Mencakup: Progress Bar, Dialog Modal Konfirmasi, Toast Notifikasi, & Navbar Mobile (DOM)
- */
-
 document.addEventListener('DOMContentLoaded', () => {
     inisialisasiProgressBar();
     inisialisasiNavbarMobile();
@@ -10,9 +5,6 @@ document.addEventListener('DOMContentLoaded', () => {
     inisialisasiDialogModal();
 });
 
-/* ==========================================================================
-   1. PROGRESS BAR NAVIGASI (PW-7, PW-8, PW-9)
-   ========================================================================== */
 function inisialisasiProgressBar() {
     let bar = document.getElementById('page-progress-bar');
     if (!bar) {
@@ -21,7 +13,6 @@ function inisialisasiProgressBar() {
         document.body.appendChild(bar);
     }
 
-    // Tangani perpindahan halaman internal
     document.addEventListener('click', (e) => {
         const link = e.target.closest('a');
         if (!link) return;
@@ -29,17 +20,14 @@ function inisialisasiProgressBar() {
         const href = link.getAttribute('href');
         const target = link.getAttribute('target');
 
-        // Lewati anchor kosong, javascript, tautan luar, atau target blank
         if (!href || href.startsWith('#') || href.startsWith('javascript:') || target === '_blank' || href.startsWith('http')) {
             return;
         }
 
-        // Jalankan animasi progress bar
         bar.style.opacity = '1';
         bar.style.width = '75%';
     });
 
-    // Selesaikan saat halaman selesai dimuat
     window.addEventListener('load', () => {
         bar.style.width = '100%';
         setTimeout(() => {
@@ -49,9 +37,6 @@ function inisialisasiProgressBar() {
     });
 }
 
-/* ==========================================================================
-   2. NAVBAR MOBILE (MANIPULASI DOM MURNI) (PW-8, PW-9, PW-10)
-   ========================================================================== */
 function inisialisasiNavbarMobile() {
     const btnToggle = document.getElementById('btn-nav-mobile');
     const panelMenu = document.getElementById('panel-nav-mobile');
@@ -86,19 +71,16 @@ function inisialisasiNavbarMobile() {
         }
     });
 
-    // Tutup jika klik di luar panel
     document.addEventListener('click', (e) => {
         if (!panelMenu.contains(e.target) && !btnToggle.contains(e.target)) {
             tutupMenu();
         }
     });
 
-    // Tutup dengan tombol Esc
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') tutupMenu();
     });
 
-    // Tutup otomatis jika ukuran layar diperbesar melewati 768px (Desktop)
     window.addEventListener('resize', () => {
         if (window.innerWidth >= 768) {
             tutupMenu();
@@ -106,9 +88,6 @@ function inisialisasiNavbarMobile() {
     });
 }
 
-/* ==========================================================================
-   3. TOAST NOTIFIKASI SINGKAT (PW-7, PW-8)
-   ========================================================================== */
 let toastContainer = null;
 
 function inisialisasiToastContainer() {
@@ -129,13 +108,13 @@ function tampilkanToast(pesan, tipe = 'sukses') {
     let iconSvg = '';
     if (tipe === 'sukses') {
         toast.classList.add('bg-white', 'text-slate-800', 'border-emerald-200');
-        iconSvg = `<svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`;
+        iconSvg = '<svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>';
     } else if (tipe === 'galat' || tipe === 'error') {
         toast.classList.add('bg-white', 'text-slate-800', 'border-rose-200');
-        iconSvg = `<svg class="w-5 h-5 text-rose-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>`;
+        iconSvg = '<svg class="w-5 h-5 text-rose-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>';
     } else {
         toast.classList.add('bg-white', 'text-slate-800', 'border-indigo-200');
-        iconSvg = `<svg class="w-5 h-5 text-indigo-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+        iconSvg = '<svg class="w-5 h-5 text-indigo-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
     }
 
     toast.innerHTML = `
@@ -145,13 +124,11 @@ function tampilkanToast(pesan, tipe = 'sukses') {
 
     toastContainer.appendChild(toast);
 
-    // Animasi muncul
     requestAnimationFrame(() => {
         toast.classList.remove('translate-y-2', 'opacity-0');
         toast.classList.add('translate-y-0', 'opacity-100');
     });
 
-    // Hapus otomatis setelah durasi
     setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-2');
         setTimeout(() => {
@@ -160,9 +137,6 @@ function tampilkanToast(pesan, tipe = 'sukses') {
     }, (window.CONFIG ? window.CONFIG.TOAST_DURATION : 3500));
 }
 
-/* ==========================================================================
-   4. MODAL DIALOG KONFIRMASI (PW-7, PW-8, PW-9)
-   ========================================================================== */
 let modalOverlay = null;
 
 function inisialisasiDialogModal() {
@@ -191,7 +165,7 @@ function inisialisasiDialogModal() {
 function bukaDialogKonfirmasi({
     judul = 'Konfirmasi Tindakan',
     pesan = 'Apakah Anda yakin ingin melanjutkan?',
-    tipe = 'primer', // 'primer' (soft blue #a6b4fc) atau 'bahaya' (rose red)
+    tipe = 'primer',
     teksKonfirmasi = 'Ya, Lanjutkan',
     teksBatal = 'Batal',
     onKonfirmasi = () => {}
@@ -209,7 +183,6 @@ function bukaDialogKonfirmasi({
     btnKonfirmasi.textContent = teksKonfirmasi;
     btnBatal.textContent = teksBatal;
 
-    // Tipe warna tombol konfirmasi
     btnKonfirmasi.className = 'px-5 py-2.5 rounded-lg text-sm font-semibold transition hover-lift';
     if (tipe === 'bahaya') {
         btnKonfirmasi.classList.add('bg-rose-600', 'text-white', 'hover:bg-rose-700');
@@ -217,7 +190,7 @@ function bukaDialogKonfirmasi({
         btnKonfirmasi.classList.add('bg-[#A6B4FC]', 'text-[#0F172A]', 'hover:bg-[#818CF8]');
     }
 
-    function tutupModal() {
+    function tutupDialog() {
         modalOverlay.classList.remove('opacity-100');
         modalOverlay.classList.add('opacity-0');
         modalBox.classList.remove('scale-100');
@@ -228,21 +201,19 @@ function bukaDialogKonfirmasi({
         }, 200);
     }
 
-    // Bersihkan listener sebelumnya
     const newBtnKonfirmasi = btnKonfirmasi.cloneNode(true);
     btnKonfirmasi.parentNode.replaceChild(newBtnKonfirmasi, btnKonfirmasi);
 
     const newBtnBatal = btnBatal.cloneNode(true);
     btnBatal.parentNode.replaceChild(newBtnBatal, btnBatal);
 
-    newBtnBatal.addEventListener('click', tutupModal);
+    newBtnBatal.addEventListener('click', tutupDialog);
 
     newBtnKonfirmasi.addEventListener('click', () => {
-        tutupModal();
+        tutupDialog();
         if (typeof onKonfirmasi === 'function') onKonfirmasi();
     });
 
-    // Buka tampilan
     modalOverlay.classList.remove('hidden');
     requestAnimationFrame(() => {
         modalOverlay.classList.remove('opacity-0');
@@ -254,6 +225,92 @@ function bukaDialogKonfirmasi({
     });
 }
 
+function bukaModalEl(modalId) {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    requestAnimationFrame(() => modal.classList.add('opacity-100'));
+}
+
+function tutupModalEl(modalId, formId = null, resetFieldIds = []) {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    modal.classList.remove('opacity-100');
+    setTimeout(() => {
+        modal.classList.add('hidden');
+        if (formId) {
+            const form = document.getElementById(formId);
+            if (form) form.reset();
+        }
+        resetFieldIds.forEach(fid => {
+            const el = document.getElementById(fid);
+            if (el) el.value = '';
+        });
+    }, 200);
+}
+
+function renderKartuProdukHtml(p) {
+    return `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between hover-lift transition">
+            <div>
+                <div class="h-44 bg-gradient-to-b from-[#EEF2FF] to-[#F8FAFC] flex flex-col items-center justify-center p-4 relative border-b border-slate-100">
+                    <span class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/90 border border-slate-200 text-slate-700">
+                        ${escapeHtml(p.nama_kategori || 'Elektronik')}
+                    </span>
+                    <svg class="w-12 h-12 text-indigo-400 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                    <span class="text-[11px] font-bold text-slate-400">Digimart Original</span>
+                </div>
+                <div class="p-5 space-y-2">
+                    <h3 class="font-bold text-slate-900 text-sm line-clamp-2 hover:text-indigo-600 transition">
+                        <a href="detail-produk.html?id=${p.id_produk}">
+                            ${escapeHtml(p.nama_produk)}
+                        </a>
+                    </h3>
+                    <div class="text-lg font-extrabold text-indigo-600">
+                        ${formatRupiah(p.harga)}
+                    </div>
+                    <div class="text-xs text-slate-500">
+                        Stok: <span class="font-semibold text-slate-700">${p.stok} unit</span>
+                    </div>
+                </div>
+            </div>
+            <div class="p-5 pt-0 flex gap-2">
+                <a href="detail-produk.html?id=${p.id_produk}" class="flex-1 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold text-xs text-center hover:bg-slate-200 transition">
+                    Detail
+                </a>
+                <button type="button"
+                    data-action="tambah-keranjang"
+                    data-id="${p.id_produk}"
+                    class="px-3 py-2 rounded-lg bg-[#A6B4FC] text-[#0F172A] font-bold text-xs hover:bg-[#818CF8] hover-lift transition" title="Tambah ke Keranjang">
+                    + Keranjang
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+function pasangHandlerKeranjang(containerEl, getProdukById) {
+    if (!containerEl) return;
+    containerEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action="tambah-keranjang"]');
+        if (!btn) return;
+        const id = Number(btn.dataset.id);
+        const produk = typeof getProdukById === 'function' ? getProdukById(id) : null;
+        if (!produk || typeof window.Cart === 'undefined') return;
+        window.Cart.tambahProduk({
+            id_produk: produk.id_produk,
+            nama_produk: produk.nama_produk,
+            harga: produk.harga,
+            nama_kategori: produk.nama_kategori || 'Elektronik'
+        });
+    });
+}
+
 window.tampilkanToast = tampilkanToast;
 window.bukaDialogKonfirmasi = bukaDialogKonfirmasi;
-
+window.bukaModalEl = bukaModalEl;
+window.tutupModalEl = tutupModalEl;
+window.renderKartuProdukHtml = renderKartuProdukHtml;
+window.pasangHandlerKeranjang = pasangHandlerKeranjang;

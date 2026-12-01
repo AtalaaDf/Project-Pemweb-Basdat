@@ -1,11 +1,7 @@
-/**
- * config.js - Konfigurasi Global Aplikasi Digimart (Frontend)
- */
 const CONFIG = {
     STORE_NAME: 'Digimart',
     TAGLINE: 'Solusi belanja perangkat digital dan aksesoris teknologi modern, praktis, dan terpercaya.',
-    
-    // Otomatis tentukan path ke folder Be/api/ secara relatif
+
     API_BASE_URL: (() => {
         const path = window.location.pathname.replace(/\\/g, '/');
         if (path.includes('/admin/')) {
@@ -25,10 +21,10 @@ const CONFIG = {
         TEXT: '#0F172A',
         MUTED: '#64748B'
     },
-    
+
     STATUS_PESANAN: ['Menunggu', 'Diproses', 'Dikirim', 'Selesai', 'Dibatalkan'],
     METODE_PEMBAYARAN_DEFAULT: ['Transfer Bank BCA', 'Transfer Bank Mandiri', 'QRIS', 'ShopeePay', 'COD (Bayar di Tempat)'],
-    TOAST_DURATION: 3500, // ms
+    TOAST_DURATION: 3500,
     STORAGE_KEYS: {
         CART: 'digimart_cart_items',
         USER_DATA: 'digimart_checkout_info'
@@ -36,4 +32,3 @@ const CONFIG = {
 };
 
 window.CONFIG = CONFIG;
-

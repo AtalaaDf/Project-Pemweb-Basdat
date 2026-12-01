@@ -1,12 +1,4 @@
-/**
- * api.js - Gerbang Komunikasi Data Frontend ke Backend (Digimart)
- * Seluruh pemanggilan jaringan dipusatkan di sini menggunakan Fetch API standar
- */
-
 const API = {
-    /**
-     * Helper request internal dengan penanganan galat
-     */
     request: async (endpoint, options = {}) => {
         const baseUrl = window.CONFIG ? window.CONFIG.API_BASE_URL : '../Be/api/';
         const url = baseUrl + endpoint;
@@ -125,7 +117,7 @@ const API = {
     hapusPesanan: async (id) => {
         return await API.request(`pesanan.php?action=delete&id=${encodeURIComponent(id)}`, {
             method: 'POST',
-            body: JSON.stringify({ id_pesanan, action: 'delete' })
+            body: JSON.stringify({ id_pesanan: id, action: 'delete' })
         });
     },
 
@@ -156,4 +148,3 @@ const API = {
 };
 
 window.API = API;
-
