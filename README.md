@@ -176,12 +176,12 @@ Berikut teknologi yang digunakan dalam pengembangan Digimart:
 | PHP Native | Menangani proses backend |
 | MySQLi | Menghubungkan PHP dengan database |
 | MySQL/MariaDB | Menyimpan dan mengelola data |
-| Bootstrap 5 | Membantu pembuatan tampilan backend |
+| Tailwind | Membantu pembuatan tampilan |
 | phpMyAdmin | Mengelola database melalui browser |
 | XAMPP/Laragon | Menjalankan server lokal |
 | Git & GitHub | Menyimpan kode dan mengelola perubahan proyek |
 
-**Catatan:** Bootstrap 5 menggunakan CDN, sehingga koneksi internet diperlukan agar file CSS dan JavaScript dapat dimuat.
+**Catatan:** Tailwind menggunakan CDN, sehingga koneksi internet diperlukan agar file CSS dan JavaScript dapat dimuat.
 
 ---
 
@@ -363,20 +363,6 @@ Bagian backend digunakan untuk mengelola data yang berkaitan dengan aktivitas pe
 | Pesanan | Mengelola transaksi pesanan |
 | Pembayaran | Mengelola pembayaran |
 | Laporan | Melihat laporan penjualan |
-
----
-
-## Catatan Pengembangan
-
-Proyek Digimart dibuat sebagai bagian dari pembelajaran mata kuliah Pemrograman Web dan Basis Data. Pengembangan dilakukan menggunakan PHP, JavaScript, CSS, dan MySQL/MariaDB.
-
-Untuk pengembangan selanjutnya, masih terdapat beberapa fitur yang dapat ditambahkan, seperti:
-
-- Login dan pengaturan hak akses pengguna.
-- CSRF token untuk keamanan formulir.
-- Upload gambar produk.
-- Cetak invoice pesanan.
-- Integrasi payment gateway.
 
 ---
 
